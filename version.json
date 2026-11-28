@@ -1,0 +1,43 @@
+{
+  "version_code": 5020,
+  "version_name": "1.9.0",
+  "force_update": false,
+  "release_url": "https://github.com/SoundWave-labs/SoundWave/releases/tag/v1.9.0",
+  "changelog": [
+    "Official Windows Desktop (.exe Installer + Portable .zip) with 1-tap auto-updates!",
+    "Native Windows Save/Open backup dialogs & offline Music/SoundWave support",
+    "100% Free & Ad-Free across Android, Windows, and Linux"
+  ],
+  "apks": {
+    "arm64-v8a": {
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v1.9.0/SoundWave-v1.9.0-arm64-v8a.apk",
+      "sha256": "f5b2a7c147ddcf14cd164c1e38c3e8fb8f67f2b681a36a0a65017274d3117c8d"
+    },
+    "armeabi-v7a": {
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v1.9.0/SoundWave-v1.9.0-armeabi-v7a.apk",
+      "sha256": "b61b8c09c4cf6cfed7f966700722a8334d38c671d96a4152eecb062774fae74f"
+    },
+    "x86_64": {
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v1.9.0/SoundWave-v1.9.0-x86_64.apk",
+      "sha256": "243a9c510585e658c1a319d5d30a14290ab4b3f17c66b4eda57802da4b2d7581"
+    }
+  },
+  "linux": {
+    "x86_64": {
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v1.9.0/SoundWave-v1.9.0-linux-x64.tar.gz",
+      "sha256": "3d97f8e83aac037647b8e8ece121b8a4ae5d9370a22e28893187024eeee51700",
+      "deb_url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v1.9.0/SoundWave-v1.9.0-linux-amd64.deb",
+      "deb_sha256": "60d73198782b2f48ef31d8e59742d24f126d940d7536287f6892b2702b05c210",
+      "install_cmd": "curl -fsSL https://raw.githubusercontent.com/SoundWave-labs/SoundWave/main/install-linux.sh | sudo bash"
+    }
+  },
+  
+   "windows": {
+       "x86_64": {
+         "portable_sha256": "153fc669475076b7917bbdcbac4bd2f27c1e47880731c09d0900d1a775dd2de2",
+         "sha256": "fe5dbab430396b524105cad68c0cb77f42dc1ce667daf81f83bb8398bc01e38a",
+         "portable_url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v1.9.0/SoundWave-v1.9.0-windows-portable.zip",
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v1.9.0/SoundWave-v1.9.0-windows-setup.exe"
+    }
+  }
+}
