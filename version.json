@@ -1,0 +1,42 @@
+{
+  "version_code": 5022,
+  "version_name": "2.0.1",
+  "force_update": false,
+  "release_url": "https://github.com/SoundWave-labs/SoundWave/releases/tag/v2.0.1",
+  "changelog": [
+    "Instant playback prewarming on screen load, scroll settle, tap-down & immediate next-track prefetch",
+    "Upgraded 96KB RAM intro proxy with exact stream keying, in-RAM intro seeks & range-fallback recovery",
+    "Security hardening: Ed25519-signed update manifests, bundled JS solver & hardened backup/download handling"
+  ],
+  "apks": {
+    "arm64-v8a": {
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.0.1/SoundWave-v2.0.1-arm64-v8a.apk",
+      "sha256": "65595751cb01b6c0d9929874b18180bf8ff712f1d3bbb891bd2e0d544f86f4bc"
+    },
+    "armeabi-v7a": {
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.0.1/SoundWave-v2.0.1-armeabi-v7a.apk",
+      "sha256": "d9de0171e17673890cfd65542993c3562e7d1521feb074f4637261555cdce1be"
+    },
+    "x86_64": {
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.0.1/SoundWave-v2.0.1-x86_64.apk",
+      "sha256": "16efb2a7895286961a8a7672f8a60eeea851c786f40584c417848ab31f85a0cb"
+    }
+  },
+  "linux": {
+    "x86_64": {
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.0.1/SoundWave-v2.0.1-linux-x64.tar.gz",
+      "sha256": "5b814295ca54e10db95378641701d86e5f665e59b48128ce592ca4f3faa2c594",
+      "deb_url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.0.1/SoundWave-v2.0.1-linux-amd64.deb",
+      "deb_sha256": "b7720edce1fc59e7b1fa3788462cfee4f55138f7e4d34379676735e3f39374b9",
+      "install_cmd": "curl -fsSL https://raw.githubusercontent.com/SoundWave-labs/SoundWave/main/install-linux.sh | sudo bash"
+    }
+  },
+  "windows": {
+    "x86_64": {
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.0.1/SoundWave-v2.0.1-windows-setup.exe",
+      "sha256": "12cba0cf96f719f3f862492a2faabf220f6311b562afe9fbd0bcf01bbe3489e1",
+      "portable_url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.0.1/SoundWave-v2.0.1-windows-portable.zip",
+      "portable_sha256": "6a79966e1f55abf6d8fef45dafbeae48089d448a3c5e24b4de8dbcc5ce2ada3a"
+    }
+  }
+}
