@@ -1,42 +1,63 @@
 {
-  "version_code": 5022,
-  "version_name": "2.0.1",
+  "version_code": 5023,
+  "version_name": "2.1.0",
   "force_update": false,
-  "release_url": "https://github.com/SoundWave-labs/SoundWave/releases/tag/v2.0.1",
+  "release_url": "https://github.com/SoundWave-labs/SoundWave/releases/tag/v2.1.0",
   "changelog": [
-    "Instant playback prewarming on screen load, scroll settle, tap-down & immediate next-track prefetch",
-    "Upgraded 96KB RAM intro proxy with exact stream keying, in-RAM intro seeks & range-fallback recovery",
-    "Security hardening: Ed25519-signed update manifests, bundled JS solver & hardened backup/download handling"
+    "Watch videos in VidWave with captions, playlists, SponsorBlock and offline downloads.",
+    "Choose Data Saver, Balanced or Ultra Fast. Playback now pauses downloads when the buffer fills and prioritizes the spot you seek to.",
+    "Try new player layouts, live search suggestions and YouTube playlist imports.",
+    "Restore local backups and switch between music and video with improved playback stability."
   ],
+  "changelog_i18n": {
+    "en": [
+      "Watch videos in VidWave with captions, playlists, SponsorBlock and offline downloads.",
+      "Choose Data Saver, Balanced or Ultra Fast. Playback now pauses downloads when the buffer fills and prioritizes the spot you seek to.",
+      "Try new player layouts, live search suggestions and YouTube playlist imports.",
+      "Restore local backups and switch between music and video with improved playback stability."
+    ],
+    "fr": [
+      "Regardez des vidéos dans VidWave avec sous-titres, playlists, SponsorBlock et téléchargements hors ligne.",
+      "Choisissez Économie de données, Équilibré ou Ultra rapide. Le téléchargement s’arrête quand la mémoire tampon est pleine et reprend en priorité au passage choisi.",
+      "Découvrez de nouvelles interfaces, des suggestions de recherche en direct et l’import de playlists YouTube.",
+      "Restaurez vos sauvegardes locales et passez de la musique à la vidéo avec une lecture plus stable."
+    ],
+    "ar": [
+      "شاهد الفيديوهات في VidWave مع الترجمة وقوائم التشغيل وميزة SponsorBlock والتنزيل للمشاهدة دون إنترنت.",
+      "اختر بين توفير البيانات والوضع المتوازن والسرعة القصوى. يتوقف التحميل عند امتلاء المخزن المؤقت وتكون الأولوية للمقطع الذي تنتقل إليه.",
+      "جرّب الواجهات الجديدة واقتراحات البحث الفورية واستيراد قوائم تشغيل يوتيوب.",
+      "استعد النسخ الاحتياطية المحلية وتنقّل بين الموسيقى والفيديو مع تحسينات في استقرار التشغيل."
+    ]
+  },
   "apks": {
     "arm64-v8a": {
-      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.0.1/SoundWave-v2.0.1-arm64-v8a.apk",
-      "sha256": "65595751cb01b6c0d9929874b18180bf8ff712f1d3bbb891bd2e0d544f86f4bc"
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.1.0/SoundWave-v2.1.0-arm64-v8a.apk",
+      "sha256": "2a01535669adcc916d4a856619213db16e50a25987da3ba96e82936b80a8cdbe"
     },
     "armeabi-v7a": {
-      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.0.1/SoundWave-v2.0.1-armeabi-v7a.apk",
-      "sha256": "d9de0171e17673890cfd65542993c3562e7d1521feb074f4637261555cdce1be"
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.1.0/SoundWave-v2.1.0-armeabi-v7a.apk",
+      "sha256": "28377a4794fedcf1f830565746c5709355f6ffe2a327eaa02410c1c5293414b0"
     },
     "x86_64": {
-      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.0.1/SoundWave-v2.0.1-x86_64.apk",
-      "sha256": "16efb2a7895286961a8a7672f8a60eeea851c786f40584c417848ab31f85a0cb"
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.1.0/SoundWave-v2.1.0-x86_64.apk",
+      "sha256": "982c116003e0204eb6dcb21a0cd4179ef4885ec9acbb4ea4f03a585ba66d7925"
     }
   },
   "linux": {
     "x86_64": {
-      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.0.1/SoundWave-v2.0.1-linux-x64.tar.gz",
-      "sha256": "5b814295ca54e10db95378641701d86e5f665e59b48128ce592ca4f3faa2c594",
-      "deb_url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.0.1/SoundWave-v2.0.1-linux-amd64.deb",
-      "deb_sha256": "b7720edce1fc59e7b1fa3788462cfee4f55138f7e4d34379676735e3f39374b9",
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.1.0/SoundWave-v2.1.0-linux-x64.tar.gz",
+      "sha256": "142fab8cc99df40662baec18f11440b368549cdb9dd9f4ecc16c134da9a9c87d",
+      "deb_url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.1.0/SoundWave-v2.1.0-linux-amd64.deb",
+      "deb_sha256": "a700dbe265183999b1400f788df9819b0119b04d524989ce56097a84eaab7188",
       "install_cmd": "curl -fsSL https://raw.githubusercontent.com/SoundWave-labs/SoundWave/main/install-linux.sh | sudo bash"
     }
   },
   "windows": {
     "x86_64": {
-      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.0.1/SoundWave-v2.0.1-windows-setup.exe",
-      "sha256": "12cba0cf96f719f3f862492a2faabf220f6311b562afe9fbd0bcf01bbe3489e1",
-      "portable_url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.0.1/SoundWave-v2.0.1-windows-portable.zip",
-      "portable_sha256": "6a79966e1f55abf6d8fef45dafbeae48089d448a3c5e24b4de8dbcc5ce2ada3a"
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.1.0/SoundWave-v2.1.0-windows-setup.exe",
+      "sha256": "acff93361faa3dcadc4b72fdedc16c1260f2adca87421d8e82cb81c7b3d5c72a",
+      "portable_url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.1.0/SoundWave-v2.1.0-windows-portable.zip",
+      "portable_sha256": "a2b3d9ebba50c6a62d746c599f617ca4c86efe07144e63ccc5b6a56dd74b9569"
     }
   }
 }

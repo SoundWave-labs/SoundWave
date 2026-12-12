@@ -1,70 +1,171 @@
 #!/usr/bin/env bash
 # Official SoundWave Linux Installer (x86_64)
 # Installs / updates SoundWave into /opt/soundwave with desktop icon & `soundwave` command.
-# Usage:
-#   curl -fsSL https://raw.githubusercontent.com/SoundWave-labs/SoundWave/main/install-linux.sh | sudo bash
+# Verifies the Ed25519 signature on version.json against SoundWave's embedded release key
+# before trusting any download URL or SHA-256 checksum.
+#
+# Recommended: install the .deb package from GitHub Releases, or inspect this script first:
+#   curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/SoundWave-labs/SoundWave/main/install-linux.sh -o install-linux.sh
+#   sudo bash install-linux.sh
 
 set -euo pipefail
 
 REPO_SLUG="SoundWave-labs/SoundWave"
 MANIFEST_URL="https://raw.githubusercontent.com/${REPO_SLUG}/main/version.json"
+MANIFEST_SIG_URL="https://raw.githubusercontent.com/${REPO_SLUG}/main/version.json.sig"
+ALLOWED_DOWNLOAD_PREFIX="https://github.com/${REPO_SLUG}/releases/download/"
 INSTALL_DIR="/opt/soundwave"
 BIN_LINK="/usr/local/bin/soundwave"
 UNINSTALL_BIN="/usr/local/bin/soundwave-uninstall"
 DESKTOP_FILE="/usr/share/applications/soundwave.desktop"
 ICON_FILE="/usr/share/icons/hicolor/512x512/apps/soundwave.png"
 
+# Trusted SoundWave release Ed25519 public key (matches AppUpdateService.manifestPublicKey)
+read -r -d '' TRUSTED_PUBKEY_PEM <<'EOF' || true
+-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEA+WyZR2dCOOrvr6kOa6o6rtFtOsbhfKMVC52h2HI/RiM=
+-----END PUBLIC KEY-----
+EOF
+
 if [[ "$(uname -m)" != "x86_64" ]]; then
-  echo "ERROR: SoundWave Linux currently supports x86_64 systems (detected: $(uname -m))."
+  echo "ERROR: SoundWave Linux currently supports x86_64 systems (detected: $(uname -m))." >&2
   exit 1
 fi
+
+for cmd in curl openssl python3 sha256sum tar base64; do
+  if ! command -v "$cmd" >/dev/null 2>&1; then
+    echo "ERROR: Required tool '$cmd' is not installed." >&2
+    exit 1
+  fi
+done
 
 if [[ "${EUID:-$(id -u)}" -ne 0 ]]; then
-  echo "Please run with sudo:"
-  echo "  curl -fsSL https://raw.githubusercontent.com/${REPO_SLUG}/main/install-linux.sh | sudo bash"
+  echo "Please run with sudo:" >&2
+  echo "  sudo bash $0" >&2
   exit 1
 fi
 
-echo "==> Fetching latest SoundWave Linux release metadata..."
+echo "==> Fetching signed SoundWave Linux release manifest..."
+umask 077
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
-curl -fsSL "${MANIFEST_URL}?t=$(date +%s)" -o "${TMP_DIR}/version.json"
+CACHE_BUST="$(date +%s)"
+MANIFEST_PATH="${TMP_DIR}/version.json"
+SIG_B64_PATH="${TMP_DIR}/version.json.sig"
+SIG_BIN_PATH="${TMP_DIR}/version.json.sig.bin"
+PUBKEY_PATH="${TMP_DIR}/manifest-pub.pem"
+
+printf '%s\n' "$TRUSTED_PUBKEY_PEM" > "$PUBKEY_PATH"
+
+curl --proto '=https' --tlsv1.2 -fsSL "${MANIFEST_URL}?t=${CACHE_BUST}" -o "$MANIFEST_PATH"
+curl --proto '=https' --tlsv1.2 -fsSL "${MANIFEST_SIG_URL}?t=${CACHE_BUST}" -o "$SIG_B64_PATH"
+
+echo "==> Verifying Ed25519 manifest signature..."
+if ! tr -d '[:space:]' < "$SIG_B64_PATH" | base64 -d > "$SIG_BIN_PATH" 2>/dev/null; then
+  echo "ERROR: Manifest signature is not valid base64. Aborting." >&2
+  exit 1
+fi
+
+SIG_SIZE="$(wc -c < "$SIG_BIN_PATH" | tr -d '[:space:]')"
+if [[ "$SIG_SIZE" -ne 64 ]]; then
+  echo "ERROR: Invalid Ed25519 signature length (${SIG_SIZE} bytes; expected 64). Aborting." >&2
+  exit 1
+fi
+
+if ! openssl pkeyutl -verify -rawin -pubin \
+    -inkey "$PUBKEY_PATH" \
+    -sigfile "$SIG_BIN_PATH" \
+    -in "$MANIFEST_PATH" >/dev/null 2>&1; then
+  echo "ERROR: Manifest Ed25519 signature verification FAILED! Refusing to install." >&2
+  exit 1
+fi
+echo "    Ed25519 manifest signature verified OK."
 
 read -r VERSION_NAME LINUX_URL LINUX_SHA < <(
-  python3 -c '
-import json, sys
-data = json.load(open(sys.argv[1]))
+  python3 - "$MANIFEST_PATH" "$ALLOWED_DOWNLOAD_PREFIX" <<'PYEOF'
+import json, re, sys
+data = json.load(open(sys.argv[1], encoding="utf-8"))
+prefix = sys.argv[2]
+ver = str(data.get("version_name", "")).strip()
 lx = data.get("linux", {}).get("x86_64", {})
-print(data.get("version_name", ""), lx.get("url", ""), lx.get("sha256", ""))
-' "${TMP_DIR}/version.json"
+url = str(lx.get("url", "")).strip()
+sha = str(lx.get("sha256", "")).strip().lower()
+if not re.fullmatch(r"[0-9A-Za-z._-]+", ver):
+    sys.exit("Invalid version_name in manifest")
+if not url.startswith(prefix):
+    sys.exit(f"Refusing untrusted download URL: {url}")
+if not re.fullmatch(r"[0-9a-f]{64}", sha):
+    sys.exit("Invalid SHA-256 in manifest")
+print(ver, url, sha)
+PYEOF
 )
 
-if [[ -z "$LINUX_URL" || -z "$LINUX_SHA" ]]; then
-  echo "ERROR: Linux package metadata not found in version.json."
+if [[ -z "$VERSION_NAME" || -z "$LINUX_URL" || -z "$LINUX_SHA" ]]; then
+  echo "ERROR: Valid Linux package metadata not found in verified version.json." >&2
   exit 1
 fi
 
 echo "==> Downloading SoundWave v${VERSION_NAME} for Linux (x86_64)..."
 TAR_PATH="${TMP_DIR}/soundwave-linux.tar.gz"
-curl -fL --progress-bar "$LINUX_URL" -o "$TAR_PATH"
+curl --proto '=https' --tlsv1.2 -fL --progress-bar "$LINUX_URL" -o "$TAR_PATH"
 
 echo "==> Verifying SHA-256 integrity..."
 ACTUAL_SHA="$(sha256sum "$TAR_PATH" | awk '{print $1}')"
 if [[ "${ACTUAL_SHA,,}" != "${LINUX_SHA,,}" ]]; then
-  echo "ERROR: SHA-256 verification failed!"
-  echo "  Expected: ${LINUX_SHA}"
-  echo "  Actual:   ${ACTUAL_SHA}"
+  echo "ERROR: SHA-256 verification failed!" >&2
+  echo "  Expected: ${LINUX_SHA}" >&2
+  echo "  Actual:   ${ACTUAL_SHA}" >&2
   exit 1
 fi
 echo "    SHA-256 verified OK."
 
-echo "==> Installing to ${INSTALL_DIR}..."
-rm -rf "$INSTALL_DIR"
-mkdir -p "$INSTALL_DIR"
-tar -xzf "$TAR_PATH" -C "$INSTALL_DIR"
+echo "==> Ensuring VidWave video & audio runtime dependencies (libmpv, ALSA, ffmpeg)..."
+if command -v apt-get >/dev/null 2>&1; then
+  export DEBIAN_FRONTEND=noninteractive
+  apt-get update -qq || true
+  apt-get install -y --no-install-recommends libmpv2 libepoxy0 libasound2t64 libgtk-3-0t64 ffmpeg || \
+    apt-get install -y --no-install-recommends libmpv2 libepoxy0 libasound2 libgtk-3-0 ffmpeg
+elif command -v dnf >/dev/null 2>&1; then
+  dnf install -y mpv-libs-devel alsa-lib-devel ffmpeg || true
+elif command -v pacman >/dev/null 2>&1; then
+  pacman -S --noconfirm --needed mpv alsa-lib ffmpeg || true
+elif command -v zypper >/dev/null 2>&1; then
+  zypper --non-interactive install libmpv2 alsa-devel ffmpeg || true
+fi
 
-chmod +x "${INSTALL_DIR}/soundwave"
+echo "==> Extracting and installing to ${INSTALL_DIR}..."
+STAGE_DIR="${TMP_DIR}/stage"
+mkdir -p "$STAGE_DIR"
+tar --no-same-owner -xzf "$TAR_PATH" -C "$STAGE_DIR"
+if [[ ! -f "${STAGE_DIR}/soundwave" ]]; then
+  echo "ERROR: Extracted archive does not contain the soundwave executable." >&2
+  exit 1
+fi
+chmod 755 "${STAGE_DIR}/soundwave"
+if ! dependencies="$(ldd "${STAGE_DIR}/soundwave" 2>&1)" || grep -q 'not found' <<< "$dependencies"; then
+  echo "SoundWave runtime libraries are unavailable. Keeping the current installation." >&2
+  echo "$dependencies" >&2
+  exit 1
+fi
+
+umask 022
+chmod -R a+rX "$STAGE_DIR"
+OLD_DIR="${INSTALL_DIR}.prev.$$"
+rm -rf "$OLD_DIR"
+if [[ -d "$INSTALL_DIR" ]]; then
+  mv "$INSTALL_DIR" "$OLD_DIR"
+fi
+if mv "$STAGE_DIR" "$INSTALL_DIR"; then
+  rm -rf "$OLD_DIR"
+else
+  if [[ -d "$OLD_DIR" ]]; then
+    mv "$OLD_DIR" "$INSTALL_DIR" || true
+  fi
+  echo "ERROR: Failed to replace ${INSTALL_DIR}." >&2
+  exit 1
+fi
+
 ln -sf "${INSTALL_DIR}/soundwave" "$BIN_LINK"
 
 mkdir -p "$(dirname "$ICON_FILE")"
@@ -88,13 +189,13 @@ cat > "$UNINSTALL_BIN" <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
 if [[ "${EUID:-$(id -u)}" -ne 0 ]]; then
-  echo "Run with sudo: sudo soundwave-uninstall"
+  echo "Run with sudo: sudo soundwave-uninstall" >&2
   exit 1
 fi
 rm -rf /opt/soundwave /usr/local/bin/soundwave /usr/share/applications/soundwave.desktop /usr/share/icons/hicolor/512x512/apps/soundwave.png /usr/local/bin/soundwave-uninstall
 echo "SoundWave uninstalled cleanly (your personal music & library files in ~/Music/SoundWave were preserved)."
 EOF
-chmod +x "$UNINSTALL_BIN"
+chmod 755 "$UNINSTALL_BIN"
 
 if command -v update-desktop-database >/dev/null 2>&1; then
   update-desktop-database /usr/share/applications >/dev/null 2>&1 || true

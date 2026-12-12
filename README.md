@@ -2,7 +2,7 @@
 
 # 🎧 SoundWave
 
-**Free Listening for Everyone — A Fast, Privacy-First, Ad-Free Music Player for Android, Windows & Linux**
+**Music and VidWave video for Android, Windows and Linux**
 
 [![Latest Release](https://img.shields.io/github/v/release/SoundWave-labs/SoundWave?style=for-the-badge&color=00E5FF&label=Latest%20Release)](https://github.com/SoundWave-labs/SoundWave/releases/latest)
 [![Android](https://img.shields.io/badge/Android-APK-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/SoundWave-labs/SoundWave/releases/latest)
@@ -19,6 +19,9 @@
 ## ✨ Features
 
 - **🎵 100% Free & Ad-Free** — Every single feature is unlocked out of the box with zero paywalls, zero ads, and no login required.
+- **VidWave video** lets you watch with captions, save playlists and download videos for offline use.
+- **Smart buffering** pauses downloads when the playback buffer fills. Choose Data Saver, Balanced or Ultra Fast in Settings.
+- **Custom layouts** let you change how you browse music, see live search suggestions and import YouTube playlists.
 - **📥 Offline `.m4a` Downloads** — Save songs directly to your device and listen anywhere without internet.
 - **🎤 Real-Time Synced Lyrics** — Follow along line by line while listening.
 - **🌍 Smart Discovery & Global Charts** — Personalized mixes, Global Top 50, Fresh Releases, Moods & Activities, and full Artist & Album pages.
@@ -26,7 +29,7 @@
 - **💾 Backup & Restore (`.swbackup`)** — Export and restore your entire library, playlists, themes, and preferences in one tap.
 - **🎨 7 Studio Themes (Including True OLED Black)** — Switch themes live on mobile and desktop.
 - **🌐 Trilingual UI** — Built-in **English**, **Français**, and **العربية** language support in Settings.
-- **⚡ Automatic 1-Tap In-App Updates** — SHA-256 verified OTA updates on Android, Windows, and Linux.
+- **Verified updates** check the signed release manifest and SHA-256 package hashes.
 
 ---
 
@@ -36,11 +39,10 @@
 
 1. Open the [**Latest Release**](https://github.com/SoundWave-labs/SoundWave/releases/latest) page (or grab it from [@SWA_SoundWaveAPP_bot](https://t.me/SWA_SoundWaveAPP_bot)).
 2. Download the APK matching your device:
-   - **`SoundWave-vX.X.X-arm64-v8a.apk`** — Modern Android phones *(Recommended for 99% of devices)*
+   - **`SoundWave-vX.X.X-arm64-v8a.apk`** — Modern Android phones *(Recommended for most modern phones)*
    - **`SoundWave-vX.X.X-armeabi-v7a.apk`** — Older 32-bit Android phones
    - **`SoundWave-vX.X.X-x86_64.apk`** — Android emulators / x86 tablets
 3. Tap the downloaded APK to install.
-   > **Tip:** If Google Play Protect asks to *"Scan app"* on first install, tap **Scan app** — it verifies the package as clean and completes installation normally.
 
 ---
 
@@ -49,23 +51,18 @@
 1. Open the [**Latest Release**](https://github.com/SoundWave-labs/SoundWave/releases/latest) page (or grab it from [@SWA_SoundWaveAPP_bot](https://t.me/SWA_SoundWaveAPP_bot)).
 2. Download **`SoundWave-vX.X.X-windows-setup.exe`** *(Recommended — installs cleanly per-user with no admin password required)* or **`SoundWave-vX.X.X-windows-portable.zip`** *(no-install portable version)*.
 3. Double-click the `.exe` installer and launch **SoundWave** from your Start Menu or Desktop!
-   > **Tip:** Because SoundWave is an independent free release without a paid Microsoft certificate, Windows SmartScreen may show *"Windows protected your PC"* once — click **More info → Run anyway** to install normally.
 
 ---
 
 ### 🐧 Linux Desktop (Ubuntu / Debian / Arch / Fedora)
 
-**1-Line Terminal Installer (Recommended):**
-```bash
-curl -fsSL https://raw.githubusercontent.com/SoundWave-labs/SoundWave/main/install-linux.sh | sudo bash
-```
+Choose the package for your Linux distribution (x86_64).
 
-**Or Manual Download:**
 - **Debian / Ubuntu / Mint / Pop!_OS:** Download the `.deb` package from [**Latest Release**](https://github.com/SoundWave-labs/SoundWave/releases/latest) and run:
   ```bash
   sudo apt install ./SoundWave-*-linux-amd64.deb
   ```
-- **Other Distros:** Download `SoundWave-*-linux-x64.tar.gz`, extract it, and run `./soundwave`.
+- **Other distributions** need GTK 3, `libmpv.so.2`, ALSA, libepoxy and FFmpeg. Download `SoundWave-*-linux-x64.tar.gz`, extract it, and run `./soundwave`.
 
 ---
 
