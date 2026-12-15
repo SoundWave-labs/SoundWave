@@ -1,0 +1,63 @@
+{
+  "version_code": 5024,
+  "version_name": "2.2.0",
+  "force_update": false,
+  "release_url": "https://github.com/SoundWave-labs/SoundWave/releases/tag/v2.2.0",
+  "changelog": [
+    "Introducing TriWave — new brand, new logo, and unified 3-section switcher (Music, Videos, and Movies & Series).",
+    "FunWave Movies & Series launches with 11 Ad-Shielded providers, Discover 20-card billboard, 500+ filtered results, 1950-to-future year picker, ad-free trailers, Continue Watching, native media_kit controls, and Smart TV DLNA casting.",
+    "One-click rolling Local Backup (up to 10 snapshots) saves your entire Music, Videos, and Movies & Series library locally.",
+    "Section-specific Settings across all 3 modes plus our official Telegram channel @TriWave3."
+  ],
+  "changelog_i18n": {
+    "en": [
+      "Introducing TriWave — new brand, new logo, and unified 3-section switcher (Music, Videos, and Movies & Series).",
+      "FunWave Movies & Series launches with 11 Ad-Shielded providers, Discover 20-card billboard, 500+ filtered results, 1950-to-future year picker, ad-free trailers, Continue Watching, native media_kit controls, and Smart TV DLNA casting.",
+      "One-click rolling Local Backup (up to 10 snapshots) saves your entire Music, Videos, and Movies & Series library locally.",
+      "Section-specific Settings across all 3 modes plus our official Telegram channel @TriWave3."
+    ],
+    "fr": [
+      "Voici TriWave — nouveau nom, nouveau logo et sélecteur unifié 3 sections (Musique, Vidéos, Films & Séries).",
+      "FunWave Films & Séries arrive avec 11 serveurs protégés contre les pubs, carrousel Découvrir (20 titres), 500+ résultats filtrés, filtre d'années 1950 à futur, bandes-annonces sans pub, Reprendre la lecture, lecteur natif et diffusion TV DLNA.",
+      "Sauvegarde locale en 1 clic (jusqu'à 10 fichiers) pour toute votre bibliothèque Musique, Vidéos et Films & Séries.",
+      "Réglages dédiés pour chaque section et accès à notre chaîne Telegram officielle @TriWave3."
+    ],
+    "ar": [
+      "نقدّم لكم TriWave — اسم وشعار جديدان وواجهة موحّدة للتنقل السريع بين الموسيقى، الفيديوهات، والأفلام والمسلسلات.",
+      "قسم الأفلام والمسلسلات (FunWave) مع 11 مزوداً بحماية كاملة ضد الإعلانات، 500+ نتيجة في التصفية، فلتر سنوات من 1950 حتى المستقبل، إعلانات رسمية بدون إعلانات، متابعة المشاهدة، مشغّل مدمج وبث للتلفاز الذكي.",
+      "نسخ احتياطي محلي بنقرة واحدة (حتى 10 ملفات) لحفظ كل بيانات الموسيقى والفيديو والأفلام والمسلسلات.",
+      "إعدادات مخصّصة لكل قسم مع قناتنا الرسمية على تيليغرام @TriWave3."
+    ]
+  },
+  "apks": {
+    "arm64-v8a": {
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.2.0/SoundWave-v2.2.0-arm64-v8a.apk",
+      "sha256": "42a01015513102dcf35d1c37631aab7ad4c4f8514871ea201220d6f3cf5fe1ec"
+    },
+    "armeabi-v7a": {
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.2.0/SoundWave-v2.2.0-armeabi-v7a.apk",
+      "sha256": "3d6ab2016e8346ecdea7d005f7c0fecd4cb8756a41a3dcbaa6cc466aa6207cfc"
+    },
+    "x86_64": {
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.2.0/SoundWave-v2.2.0-x86_64.apk",
+      "sha256": "fa7f0b6fcc65bb3fb7ccf31c1ac64079cb9f981916127cd012eee7a2d155f601"
+    }
+  },
+  "linux": {
+    "x86_64": {
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.2.0/SoundWave-v2.2.0-linux-x64.tar.gz",
+      "sha256": "84cc6ccd15e814e7a0c640f7142a267aef95e0503c5017edc03683ec1da11d56",
+      "deb_url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.2.0/SoundWave-v2.2.0-linux-amd64.deb",
+      "deb_sha256": "4dc52ae27a5110be586c49125d8cdef066ba629afe997d52384d2ad17c408973",
+      "install_cmd": "curl -fsSL https://raw.githubusercontent.com/SoundWave-labs/SoundWave/main/install-linux.sh | sudo bash"
+    }
+  },
+  "windows": {
+    "x86_64": {
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.2.0/SoundWave-v2.2.0-windows-setup.exe",
+      "sha256": "2e353e69f2df9cafba9595be5a4c0cd457d99b3c5bc7b20ffbefec523f60fe6f",
+      "portable_url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.2.0/SoundWave-v2.2.0-windows-portable.zip",
+      "portable_sha256": "0ca1c99776e962d380fc8857eb1b05d895b70031b1d302f3ee37cf8b4d19bbd4"
+    }
+  }
+}
