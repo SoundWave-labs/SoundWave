@@ -1,0 +1,63 @@
+{
+  "version_code": 5027,
+  "version_name": "2.3.0",
+  "force_update": false,
+  "release_url": "https://github.com/SoundWave-labs/SoundWave/releases/tag/v2.3.0",
+  "changelog": [
+    "10-Year Survival Architecture: Ed25519-signed multi-mirror Remote Config (GitHub + jsDelivr + Cloudflare Edge) keeps movie providers, Ad Shield rules, catalog mirrors, and YouTube fallbacks updated automatically without reinstalling.",
+    "New Custom Sources & Failover menu in Settings (Bring Your Own Link): add custom HTTPS movie/series embed templates, custom Piped/Invidious YouTube instances, or a custom providers.json URL — backed up in .swbackup.",
+    "Self-healing failover loops across FunWave (Cinemeta mirror rotation + zero-key TVMaze fallback) and VidWave/Music (Piped & Invidious video/audio rotation).",
+    "UI & Quality upgrades: 4K (2160p) option in VidWave Video Settings & Downloads, clean series release years on cards, and seamless OTA migration bridge for TriWave."
+  ],
+  "changelog_i18n": {
+    "en": [
+      "10-Year Survival Architecture: Ed25519-signed multi-mirror Remote Config (GitHub + jsDelivr + Cloudflare Edge) keeps movie providers, Ad Shield rules, catalog mirrors, and YouTube fallbacks updated automatically without reinstalling.",
+      "New Custom Sources & Failover menu in Settings (Bring Your Own Link): add custom HTTPS movie/series embed templates, custom Piped/Invidious YouTube instances, or a custom providers.json URL — backed up in .swbackup.",
+      "Self-healing failover loops across FunWave (Cinemeta mirror rotation + zero-key TVMaze fallback) and VidWave/Music (Piped & Invidious video/audio rotation).",
+      "UI & Quality upgrades: 4K (2160p) option in VidWave Video Settings & Downloads, clean series release years on cards, and seamless OTA migration bridge for TriWave."
+    ],
+    "fr": [
+      "Architecture durable : configuration distante signée Ed25519 multi-miroirs (GitHub + jsDelivr + Cloudflare) mettant à jour automatiquement les serveurs films, le bouclier pub et les instances YouTube sans réinstaller.",
+      "Nouveau menu Sources personnalisées & secours dans les Réglages : ajoutez vos propres modèles HTTPS films/séries, instances Piped/Invidious ou URL providers.json (inclus dans .swbackup).",
+      "Basculement automatique sur FunWave (rotation Cinemeta + secours TVMaze) et VidWave/Musique (secours vidéo/audio Piped & Invidious).",
+      "Qualité 4K (2160p) dans les réglages et téléchargements VidWave, années de séries nettoyées sur les cartes et pont OTA sans rupture pour TriWave."
+    ],
+    "ar": [
+      "بنية طويلة الأمد: تحديث تلقائي موقّع (Ed25519) عبر 3 مرايا (GitHub وjsDelivr وCloudflare) لمزودي الأفلام وقواعد حجب الإعلانات وخوادم يوتيوب دون الحاجة لإعادة التثبيت.",
+      "قائمة جديدة في الإعدادات (المصادر المخصّصة والبديلة): أضف روابطك المخصّصة للأفلام والمسلسلات أو خوادم يوتيوب الاحتياطية أو ملف providers.json خاص بك مع حفظها في النسخ الاحتياطي.",
+      "تبديل تلقائي ذكي عند تعطل أي خادم في قسم الأفلام (مرايا Cinemeta + بديل TVMaze) وقسم الفيديو والموسيقى (خوادم Piped وInvidious).",
+      "إضافة جودة 4K (2160p) في إعدادات وتنزيلات الفيديو، وتنسيق أنظف لسنوات المسلسلات على البطاقات، وجسر تحديث سلس لانتقال TriWave."
+    ]
+  },
+  "apks": {
+    "arm64-v8a": {
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.3.0/SoundWave-v2.3.0-arm64-v8a.apk",
+      "sha256": "09ce73dfcf95c94f5c161df5ea2372b09c9e93fe19eda0f0986d8e01a9268fb6"
+    },
+    "armeabi-v7a": {
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.3.0/SoundWave-v2.3.0-armeabi-v7a.apk",
+      "sha256": "d1a72b554ed43aca7a0559951707ee6ae352f183f22c4ecc342b8f78af0f9492"
+    },
+    "x86_64": {
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.3.0/SoundWave-v2.3.0-x86_64.apk",
+      "sha256": "03966b8821adcfbdd337f2ebec3ea2c78571428f505fc2a28aa0ed9267ed3c75"
+    }
+  },
+  "linux": {
+    "x86_64": {
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.3.0/SoundWave-v2.3.0-linux-x64.tar.gz",
+      "sha256": "2c00899e7e19b1799dcdef152f05d9d74d74605eaf36ac26f2dcc36d4d125d6b",
+      "deb_url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.3.0/SoundWave-v2.3.0-linux-amd64.deb",
+      "deb_sha256": "14a8653c65350ac1962e3f6e99dc778209cce8044d50daf105bcf2821c56051b",
+      "install_cmd": "curl -fsSL https://raw.githubusercontent.com/SoundWave-labs/SoundWave/main/install-linux.sh | sudo bash"
+    }
+  },
+  "windows": {
+    "x86_64": {
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.3.0/SoundWave-v2.3.0-windows-setup.exe",
+      "sha256": "63511ad78dbf15769566b723f6b4a6ec153c3c2dc450325a2f68ca8ae9357d3d",
+      "portable_url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.3.0/SoundWave-v2.3.0-windows-portable.zip",
+      "portable_sha256": "4a5393f65f94d76fafcd59d3d81eacc3a3f30a22c2b613690a2ff7e1c8dab74b"
+    }
+  }
+}
