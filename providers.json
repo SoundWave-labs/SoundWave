@@ -1,6 +1,14 @@
 {
   "schema_version": 4,
-  "updated_at": "2026-12-16T18:30:00Z",
+  "updated_at": "2026-12-18T09:43:00Z",
+  "smart_play": {
+    "enabled": true,
+    "auto_web": true,
+    "discovery_ms": 2500,
+    "startup_ms": 6500,
+    "concurrency": 2,
+    "min_build": 28
+  },
   "movie_providers": [
     {
       "id": "vidsrc_to",
@@ -100,6 +108,15 @@
       "id_mode": "any",
       "enabled": true,
       "priority": 11
+    },
+    {
+      "id": "primesrc",
+      "name": "PrimeSrc",
+      "movie_url": "https://primesrc.me/embed/movie?tmdb={tmdb}",
+      "tv_url": "https://primesrc.me/embed/tv?tmdb={tmdb}&season={s}&episode={e}",
+      "id_mode": "tmdb_only",
+      "enabled": true,
+      "priority": 12
     }
   ],
   "safe_media_hosts": [
@@ -118,7 +135,8 @@
     "2embed.cc",
     "2embed.skin",
     "autoembed.me",
-    "autoembed.co"
+    "autoembed.co",
+    "primesrc.me"
   ],
   "extra_ad_domains": [],
   "catalog_mirrors": [
