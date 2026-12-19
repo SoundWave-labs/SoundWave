@@ -1,0 +1,63 @@
+{
+  "version_code": 5031,
+  "version_name": "2.4.0",
+  "force_update": false,
+  "release_url": "https://github.com/SoundWave-labs/SoundWave/releases/tag/v2.4.0",
+  "changelog": [
+    "Explore six streaming collections in FunWave and open individual movie and series details.",
+    "Switch local profiles from Discover or Settings. Find Telegram, privacy and terms at the top of Settings.",
+    "Use Smart Picker to build My Picks, mark titles as watched and save your interests.",
+    "See cast and episode information, try Smart Play and find Arabic sources under Provider 13."
+  ],
+  "changelog_i18n": {
+    "en": [
+      "Explore six streaming collections in FunWave and open individual movie and series details.",
+      "Switch local profiles from Discover or Settings. Find Telegram, privacy and terms at the top of Settings.",
+      "Use Smart Picker to build My Picks, mark titles as watched and save your interests.",
+      "See cast and episode information, try Smart Play and find Arabic sources under Provider 13."
+    ],
+    "fr": [
+      "Explorez six sélections de plateformes dans FunWave et ouvrez les fiches des films et séries.",
+      "Changez de profil local dans Découvrir ou Réglages. Retrouvez Telegram, la confidentialité et les conditions en haut des réglages.",
+      "Smart Picker enrichit vos suggestions et permet de marquer les titres vus ou à découvrir.",
+      "Consultez la distribution et les épisodes, essayez Smart Play et retrouvez les sources arabes sur le serveur 13."
+    ],
+    "ar": [
+      "استكشف مختارات ست منصات في FunWave وافتح تفاصيل الأفلام والمسلسلات.",
+      "بدّل الملف الشخصي من صفحة الاستكشاف أو الإعدادات. تجد تيليجرام وسياسة الخصوصية وشروط الاستخدام في أعلى الإعدادات.",
+      "استخدم Smart Picker لإضافة أعمال إلى اختياراتك وتحديد ما شاهدته وما يهمك.",
+      "تعرّف على طاقم العمل وتفاصيل الحلقات وجرّب Smart Play واعثر على المصادر العربية لدى المزود 13."
+    ]
+  },
+  "apks": {
+    "arm64-v8a": {
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.4.0/SoundWave-v2.4.0-arm64-v8a.apk",
+      "sha256": "84a09cd89ffdba58f53610f0b02dc0be688bceccd62f1d72b5e9a9a81ed61cc8"
+    },
+    "armeabi-v7a": {
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.4.0/SoundWave-v2.4.0-armeabi-v7a.apk",
+      "sha256": "d657d892b4be41c175a5f583266da41798e3541cb1ad1cdff93da63cd86380ef"
+    },
+    "x86_64": {
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.4.0/SoundWave-v2.4.0-x86_64.apk",
+      "sha256": "d8dfe0b302991895e1c52614f35b139f2e1c0302f4290ff71bc9dc3dc4347b16"
+    }
+  },
+  "linux": {
+    "x86_64": {
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.4.0/SoundWave-v2.4.0-linux-x64.tar.gz",
+      "sha256": "623b4e3430645619202455194d3b3a3ff6a0248e9986b8815ffaeeb1b52011da",
+      "deb_url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.4.0/SoundWave-v2.4.0-linux-amd64.deb",
+      "deb_sha256": "aa68d2760fd9ab4dc6b162286a383b88b34387ca320321c300efe1863c1e30a2",
+      "install_cmd": "curl -fsSL https://raw.githubusercontent.com/SoundWave-labs/SoundWave/main/install-linux.sh | sudo bash"
+    }
+  },
+  "windows": {
+    "x86_64": {
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.4.0/SoundWave-v2.4.0-windows-setup.exe",
+      "sha256": "751c0dfa82ded0ab065d7d809fb2aad107ab504d50ab10319f7ef318ec361214",
+      "portable_url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.4.0/SoundWave-v2.4.0-windows-portable.zip",
+      "portable_sha256": "2f29e7170a7017c376dd43824ccaa45190737a1d592ddb5adcc78a588c05c3a3"
+    }
+  }
+}
