@@ -1,0 +1,55 @@
+{
+  "version_code": 5033,
+  "version_name": "2.4.2",
+  "force_update": false,
+  "release_url": "https://github.com/SoundWave-labs/SoundWave/releases/tag/v2.4.2",
+  "changelog": [
+    "SoundWave, VidWave and FunWave now have their own animated transitions. The next section starts loading as soon as you switch.",
+    "Tap to skip the animation. TriWave also respects your device’s reduced motion setting."
+  ],
+  "changelog_i18n": {
+    "en": [
+      "SoundWave, VidWave and FunWave now have their own animated transitions. The next section starts loading as soon as you switch.",
+      "Tap to skip the animation. TriWave also respects your device’s reduced motion setting."
+    ],
+    "fr": [
+      "SoundWave, VidWave et FunWave ont chacun leur animation de transition. La nouvelle section commence à se charger dès que vous la sélectionnez.",
+      "Touchez l’écran pour passer l’animation. TriWave respecte aussi le réglage de réduction des animations de votre appareil."
+    ],
+    "ar": [
+      "لكل قسم من أقسام SoundWave وVidWave وFunWave مؤثر انتقال خاص به. يبدأ تحميل القسم الجديد فور اختياره.",
+      "اضغط على الشاشة لتخطي الحركة. يحترم TriWave أيضًا إعداد تقليل الحركة على جهازك."
+    ]
+  },
+  "apks": {
+    "arm64-v8a": {
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.4.2/SoundWave-v2.4.2-arm64-v8a.apk",
+      "sha256": "1b047cfa8bb9c1c064a0b914690f9d02b984f0e4a5a50979d5fbc72e09e0e1f4"
+    },
+    "armeabi-v7a": {
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.4.2/SoundWave-v2.4.2-armeabi-v7a.apk",
+      "sha256": "58e5919ebf23846a74d93bc0549a07a8830a3e53c5cd51e5b13ed4e4c72d959a"
+    },
+    "x86_64": {
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.4.2/SoundWave-v2.4.2-x86_64.apk",
+      "sha256": "dbe82f64af5ac5894e4347e2ea1b55a421963d472318d4bb1c9b8e3d0b2550b5"
+    }
+  },
+  "linux": {
+    "x86_64": {
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.4.2/SoundWave-v2.4.2-linux-x64.tar.gz",
+      "sha256": "f73c346ab2573e2b267672789f801e01cbad15bfd4f1c445a92833a32dcbf666",
+      "deb_url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.4.2/SoundWave-v2.4.2-linux-amd64.deb",
+      "deb_sha256": "48a91f8167aae9e5bf0ed65031b42a986d34536ef5a5a689b29f29ff429f7d9e",
+      "install_cmd": "curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/SoundWave-labs/SoundWave/main/install-linux.sh | sudo bash"
+    }
+  },
+  "windows": {
+    "x86_64": {
+      "url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.4.2/SoundWave-v2.4.2-windows-setup.exe",
+      "sha256": "302c1b6820ead27b2091f52a3e9f4973741493ee32da152f0e22856fd3d78895",
+      "portable_url": "https://github.com/SoundWave-labs/SoundWave/releases/download/v2.4.2/SoundWave-v2.4.2-windows-portable.zip",
+      "portable_sha256": "22826de9fb1761792c5e5156815d7b9837829c1cc1ca596811eaa915ef9ab823"
+    }
+  }
+}
